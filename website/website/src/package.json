@@ -36,5 +36,14 @@
     "postcss": "^8.4.21",
     "tailwindcss": "^3.3.2",
     "vite": "^4.5.0"
+<<<<<<< HEAD:website/src/package.json
+  },
+  "engines": {
+  "node": "22.x"
+}
+
+}
+=======
   }
 }
+>>>>>>> 2b4aa4c (Save local changes before pull):src/package.json
