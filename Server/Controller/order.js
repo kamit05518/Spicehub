@@ -5,7 +5,7 @@ const order = async (req, res) => {
     // Add userId to the order data from the authenticated user
     const orderData = {
       ...req.body,
-      userId: req.userId // Make sure this is coming from your auth middleware
+      userId: req.userId 
     };
     
     const newOrder = new OrderModel(orderData);

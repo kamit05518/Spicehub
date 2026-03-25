@@ -21,6 +21,13 @@ const RegisterSchema = new Schema({
   lastLogin: {
     type: Date, 
   },
+   resetOTP: {
+        type: Number
+    },
+    resetOTPExpiry: {
+        type: Number
+    }
+    
 });
 
 module.exports = model("registeration2", RegisterSchema);

@@ -1,7 +1,8 @@
+require('dotenv').config();
 const express = require("express");
 const backend = express();
 const cors = require("cors");
-require('dotenv').config();
+
 backend.use(express.json());
 const connectDB = require("./config/db");
 const Routes = require("./Routes/index");

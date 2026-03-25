@@ -5,6 +5,8 @@ const RegisterSchema = new Schema({
     type: String,
     required: true,
     unique: true,
+    lowercase: true,    
+    trim: true          
   },
   password: {
     type: String,
@@ -16,11 +18,17 @@ const RegisterSchema = new Schema({
     required: true,
   },
   token: {
-    type: String, // 👈 yeh add karo
+    type: String,
   },
   lastLogin: {
-    type: Date, // 👈 yeh add karo
+    type: Date,
   },
+  resetOTP: {
+    type: Number,
+  },
+  resetOTPExpiry: {
+    type: Date,
+  }
 });
 
 module.exports = model("register", RegisterSchema);

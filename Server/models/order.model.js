@@ -32,7 +32,7 @@ const orderSchema = new mongoose.Schema({
   },
   step: {
     type: Number,
-    default: 0, // 0 = Order Placed, 1 = Packed, etc.
+    default: 0, 
     min: 0,
     max: 3
   },

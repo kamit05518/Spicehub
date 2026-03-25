@@ -45,7 +45,7 @@ exports.addMenuItem = async (req, res) => {
 };
 
 
-// DELETE menu item
+
 exports.deleteMenuItem = async (req, res) => {
   try {
     await Menu.findByIdAndDelete(req.params.id);

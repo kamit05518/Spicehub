@@ -7,6 +7,7 @@ const upload = multer({ storage });
 
 
 const {
+  authMiddleware,
   getItems,
   getItemsBySubcategory,
   getItem,
@@ -16,11 +17,11 @@ const {
 } = require("../../controller/item");
 
 
-router.get("/",  getItems);
-router.get("/subcategory/:subcategoryId",  getItemsBySubcategory);
-router.get("/:id", getItem);
-router.post("/",  upload.single("image"), addItem);
-router.put("/:id",  upload.single("image"), updateItem);
-router.delete("/:id",  deleteItem);
+router.get("/",authMiddleware,  getItems);
+router.get("/subcategory/:subcategoryId",authMiddleware,  getItemsBySubcategory);
+router.get("/:id",authMiddleware, getItem);
+router.post("/",  upload.single("image"),authMiddleware, addItem);
+router.put("/:id",  upload.single("image"),authMiddleware, updateItem);
+router.delete("/:id",authMiddleware,  deleteItem);
 
 module.exports = router;

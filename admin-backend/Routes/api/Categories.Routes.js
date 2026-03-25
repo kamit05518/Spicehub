@@ -13,7 +13,7 @@ const {
 
 const upload = multer({ storage });
 
-// ✅ Routes with authmiddleware
+// Routes with authmiddleware
 router.get("/categories", authMiddleware, getCategories);                            
 router.post("/categories", upload.single("image"), authMiddleware, addCategory);     
 router.put("/categories/:id", upload.single("image"), authMiddleware, updateCategory); 

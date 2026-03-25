@@ -5,14 +5,15 @@ const { storage } = require("../../cloudinary");
 const upload = multer({ storage });
 
 const {
+   authMiddleware,
   getChefs,
   addChef,
   deleteChef,
 } = require("../../controller/chefs");
 
-// ✅ Routes
-router.get("/", getChefs);
-router.post("/", upload.single("image"), addChef);
-router.delete("/:id", deleteChef);
+//Routes
+router.get("/", authMiddleware, getChefs);
+router.post("/", upload.single("image"), authMiddleware, addChef);
+router.delete("/:id", authMiddleware, deleteChef);
 
 module.exports = router;

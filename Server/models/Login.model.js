@@ -1,7 +1,4 @@
-
 const {model,Schema} =require("mongoose");
-
-
 const LoginSchema=new Schema({
     email:{
         type:String,

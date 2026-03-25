@@ -1,4 +1,26 @@
 const Order = require('../models/order');
+const jwt = require("jsonwebtoken");
+
+// Auth middleware function (same as chefs controller)
+exports.authMiddleware = (req, res, next) => {
+  try {
+    const authHeader = req.headers.authorization;
+
+    if (!authHeader || !authHeader.startsWith("Bearer ")) {
+      return res.status(401).json({ error: "Unauthorized, no token provided" });
+    }
+
+    const token = authHeader.split(" ")[1];
+    const secret = process.env.JWT_SECRET || "your_jwt_secret";
+
+    const decoded = jwt.verify(token, secret);
+
+    req.user = decoded;
+    next();
+  } catch (error) {
+    return res.status(401).json({ error: "Unauthorized, token invalid or expired" });
+  }
+};
 
 // GET: Fetch all orders
 exports.getAllOrders = async (req, res) => {

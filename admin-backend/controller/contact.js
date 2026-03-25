@@ -1,6 +1,5 @@
 const Contact = require('../models/contact');
 
-// GET all contacts
 const getContact = async (req, res) => {
     try {
         const contacts = await Contact.find();
@@ -10,7 +9,6 @@ const getContact = async (req, res) => {
     }
 };
 
-// GET contact by ID
 const getContactById = async (req, res) => {
     try {
         const contact = await Contact.findById(req.params.id);
@@ -23,7 +21,6 @@ const getContactById = async (req, res) => {
     }
 };
 
-// DELETE contact by ID
 const deleteContact = async (req, res) => {
     try {
         const contact = await Contact.findByIdAndDelete(req.params.id);

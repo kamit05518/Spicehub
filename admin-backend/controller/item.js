@@ -1,7 +1,26 @@
+const jwt = require("jsonwebtoken");
 const Item = require("../models/item");
 const Subcategory = require("../models/subcategories");
 
-// GET all items
+
+exports.authMiddleware = (req, res, next) => {
+  const authHeader = req.headers.authorization;
+
+  if (!authHeader || !authHeader.startsWith("Bearer ")) {
+    return res.status(401).json({ error: "Unauthorized: No token provided" });
+  }
+
+  const token = authHeader.split(" ")[1];
+
+  try {
+    const decoded = jwt.verify(token, process.env.JWT_SECRET);
+    req.user = decoded;
+    next();
+  } catch (err) {
+    return res.status(401).json({ error: "Unauthorized: Invalid token" });
+  }
+};
+
 exports.getItems = async (req, res) => {
   try {
     const items = await Item.find().populate("subcategory", "name");
@@ -11,7 +30,6 @@ exports.getItems = async (req, res) => {
   }
 };
 
-// GET items by subcategory
 exports.getItemsBySubcategory = async (req, res) => {
   try {
     const { subcategoryId } = req.params;
@@ -25,7 +43,6 @@ exports.getItemsBySubcategory = async (req, res) => {
   }
 };
 
-// GET single item
 exports.getItem = async (req, res) => {
   try {
     const item = await Item.findById(req.params.id).populate(
@@ -39,16 +56,13 @@ exports.getItem = async (req, res) => {
   }
 };
 
-// ADD item
 exports.addItem = async (req, res) => {
   try {
     const { name, description, price, subcategory, discount } = req.body;
-    const image = req.file ? req.file.path : null; // ✅ Cloudinary URL
+    const image = req.file ? req.file.path : null;
 
     if (!name || !price || !subcategory) {
-      return res
-        .status(400)
-        .json({ error: "Name, price and subcategory are required" });
+      return res.status(400).json({ error: "Name, price, and subcategory are required" });
     }
 
     const subcategoryExists = await Subcategory.findById(subcategory);
@@ -61,9 +75,7 @@ exports.addItem = async (req, res) => {
       subcategory,
     });
     if (existingItem) {
-      return res
-        .status(400)
-        .json({ error: "Item already exists in this subcategory" });
+      return res.status(400).json({ error: "Item already exists in this subcategory" });
     }
 
     const newItem = new Item({
@@ -71,8 +83,8 @@ exports.addItem = async (req, res) => {
       description,
       price,
       subcategory,
-      discount: discount || 0, // ✅ discount add
-      image, // ✅ Cloudinary URL store hoga
+      discount: discount || 0,
+      image,
     });
 
     await newItem.save();
@@ -85,16 +97,13 @@ exports.addItem = async (req, res) => {
   }
 };
 
-// UPDATE item
 exports.updateItem = async (req, res) => {
   try {
     const { name, description, price, subcategory, discount } = req.body;
-    const image = req.file ? req.file.path : undefined; // ✅ Cloudinary ka naya URL
+    const image = req.file ? req.file.path : undefined;
 
     if (!name || !price || !subcategory) {
-      return res
-        .status(400)
-        .json({ error: "Name, price and subcategory are required" });
+      return res.status(400).json({ error: "Name, price, and subcategory are required" });
     }
 
     const subcategoryExists = await Subcategory.findById(subcategory);
@@ -108,12 +117,9 @@ exports.updateItem = async (req, res) => {
       _id: { $ne: req.params.id },
     });
     if (existingItem) {
-      return res
-        .status(400)
-        .json({ error: "Item already exists in this subcategory" });
+      return res.status(400).json({ error: "Item already exists in this subcategory" });
     }
 
-    // ✅ discount ko updateData me add kar diya
     const updateData = {
       name: name.trim(),
       description,
@@ -122,15 +128,12 @@ exports.updateItem = async (req, res) => {
       discount: discount || 0,
     };
 
-    if (image) updateData.image = image; // ✅ Agar image aayi to update karo
+    if (image) updateData.image = image;
 
     const updatedItem = await Item.findByIdAndUpdate(
       req.params.id,
       updateData,
-      {
-        new: true,
-        runValidators: true,
-      }
+      { new: true, runValidators: true }
     ).populate("subcategory", "name");
 
     if (!updatedItem) return res.status(404).json({ error: "Item not found" });
@@ -142,12 +145,10 @@ exports.updateItem = async (req, res) => {
   }
 };
 
-// DELETE item
 exports.deleteItem = async (req, res) => {
   try {
     const deletedItem = await Item.findByIdAndDelete(req.params.id);
-    if (!deletedItem)
-      return res.status(404).json({ error: "Item not found" });
+    if (!deletedItem) return res.status(404).json({ error: "Item not found" });
     res.json({ message: "Item deleted" });
   } catch (err) {
     res.status(500).json({ error: "Failed to delete item" });

@@ -5,11 +5,12 @@ const cors = require("cors");
 const connectDB = require("./config/db");
 const jwt = require("jsonwebtoken");
 const routes = require("./Routes/index");
-
+const path = require("path");
+backend.use("/uploads", express.static(path.join(__dirname, "uploads")));
 
 backend.use(
   
-  cors({
+  cors({ 
     origin: "http://localhost:5173",
     methods: ["POST", "GET", "DELETE", "PUT"],
   })

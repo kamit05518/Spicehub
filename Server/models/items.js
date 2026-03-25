@@ -6,7 +6,7 @@ const menuSchema = new mongoose.Schema({
   subcategory: { type: String, required: true },
   image: { type: String },
   discount: { type: Number, default: 0 },
-  time: { type: Number } // in minutes
+  time: { type: Number } 
 });
 
 module.exports = mongoose.model("item", menuSchema);

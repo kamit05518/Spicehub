@@ -8,7 +8,7 @@ const MenuItemSchema = new mongoose.Schema({
   image: { type: String }
 });
 
-// 👇 Important fix
+
 const MenuItem = mongoose.models.MenuItem || mongoose.model("Menu", MenuItemSchema);
 
 module.exports = MenuItem;

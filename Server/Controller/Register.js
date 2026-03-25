@@ -22,8 +22,8 @@ const Register = async (req, res) => {
 
    
     const token = jwt.sign(
-      { email: validatedData.email }, // payload
-      process.env.JWT_SECRET || "mysecretkey", // secret
+      { email: validatedData.email }, 
+      process.env.JWT_SECRET || "mysecretkey", 
       { expiresIn: "1h" }
     );
 
